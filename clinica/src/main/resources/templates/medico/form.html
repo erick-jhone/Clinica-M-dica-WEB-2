@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head"></head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+    <h1 th:text="${medico.id == null} ? 'Novo Médico' : 'Editar Médico'"></h1>
+    <form th:action="@{/medicos/salvar}" th:object="${medico}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+        <div class="mb-3">
+            <label class="form-label">Nome</label>
+            <input class="form-control" type="text" th:field="*{nome}" required/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">CRM</label>
+            <input class="form-control" type="text" th:field="*{crm}" required/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Especialidade</label>
+            <input class="form-control" type="text" th:field="*{especialidade}" required/>
+        </div>
+        <button class="btn btn-success" type="submit">Salvar</button>
+        <a class="btn btn-secondary" href="/medicos">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>
