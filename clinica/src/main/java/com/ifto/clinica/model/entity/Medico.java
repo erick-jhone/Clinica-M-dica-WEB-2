@@ -1,38 +1,17 @@
 package com.ifto.clinica.model.entity;
 
 import jakarta.persistence.*;
-
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-public class Medico {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    private String nome;
+public class Medico extends Pessoa {
+
     private String especialidade;
     private String crm;
 
     @OneToMany(mappedBy = "medico", cascade = CascadeType.ALL)
     private List<Consulta> consultas = new ArrayList<>();
-
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
 
     public String getEspecialidade() {
         return especialidade;

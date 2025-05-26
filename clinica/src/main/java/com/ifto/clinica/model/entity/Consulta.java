@@ -2,26 +2,26 @@ package com.ifto.clinica.model.entity;
 
 import jakarta.persistence.*;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 public class Consulta {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private LocalDate data;
 
-    @ManyToOne
-    @JoinColumn(name = "paciente_id")
-    private Paciente paciente;
+    private LocalDateTime dataHora;
 
     @ManyToOne
     @JoinColumn(name = "medico_id")
     private Medico medico;
 
-    private String descricao;
+    @ManyToOne
+    @JoinColumn(name = "paciente_id")
+    private Paciente paciente;
 
-
+    // Getters e Setters
     public Long getId() {
         return id;
     }
@@ -30,20 +30,12 @@ public class Consulta {
         this.id = id;
     }
 
-    public LocalDate getData() {
-        return data;
+    public LocalDateTime getDataHora() {
+        return dataHora;
     }
 
-    public void setData(LocalDate data) {
-        this.data = data;
-    }
-
-    public Paciente getPaciente() {
-        return paciente;
-    }
-
-    public void setPaciente(Paciente paciente) {
-        this.paciente = paciente;
+    public void setDataHora(LocalDateTime dataHora) {
+        this.dataHora = dataHora;
     }
 
     public Medico getMedico() {
@@ -54,11 +46,11 @@ public class Consulta {
         this.medico = medico;
     }
 
-    public String getDescricao() {
-        return descricao;
+    public Paciente getPaciente() {
+        return paciente;
     }
 
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
+    public void setPaciente(Paciente paciente) {
+        this.paciente = paciente;
     }
 }
