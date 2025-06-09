@@ -28,4 +28,6 @@ public class Paciente extends Pessoa {
     public void setConsultas(List<Consulta> consultas) {
         this.consultas = consultas;
     }
+
+
 }

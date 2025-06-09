@@ -11,7 +11,7 @@ public class Consulta {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private LocalDateTime dataHora;
+    private LocalDateTime data;
 
     @ManyToOne
     @JoinColumn(name = "medico_id")
@@ -21,7 +21,6 @@ public class Consulta {
     @JoinColumn(name = "paciente_id")
     private Paciente paciente;
 
-    // Getters e Setters
     public Long getId() {
         return id;
     }
@@ -30,12 +29,12 @@ public class Consulta {
         this.id = id;
     }
 
-    public LocalDateTime getDataHora() {
-        return dataHora;
+    public LocalDateTime getData() {
+        return data;
     }
 
-    public void setDataHora(LocalDateTime dataHora) {
-        this.dataHora = dataHora;
+    public void setData(LocalDateTime dataHora) {
+        this.data = dataHora;
     }
 
     public Medico getMedico() {
