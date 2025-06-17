@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Agenda do Médico</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            width: 14.28%;
+            height: 100px;
+            vertical-align: top;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+<h2>Agenda de [[${medico.nome}]] - [[${mesNome}]] [[${ano}]]</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>Dom</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="semana : ${calendario}">
+        <td th:each="dia : ${semana}">
+            <div th:if="${dia != null}">
+                <strong th:text="${dia.dia}"></strong><br/>
+                <a th:href="@{|/medicos/${medico.id}/agenda/novo?data=${dia.data}|}">+ Horário</a>
+            </div>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
